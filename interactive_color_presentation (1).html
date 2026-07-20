@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amul Case Study - Ultimate Vibrant 8-Slide Presentation</title>
+    <!-- Google Fonts for Bold, Energetic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Vibrant Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amulBlue: '#0F2C59',
+                        amulBrightBlue: '#1D4ED8',
+                        amulRed: '#DF1E26',
+                        amulGold: '#F59E0B',
+                        amulTeal: '#0D9488',
+                        amulRose: '#E11D48',
+                        amulSlate: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        cabinet: ['"Cabinet Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar and base adjustments */
+        body {
+            background-color: #030712;
+            overflow: hidden;
+        }
+
+        /* Slide slide-in transitions with spring physics */
+        .slide-container {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .slide-hidden-right {
+            opacity: 0;
+            transform: translateX(120px) scale(0.92) rotate(1deg);
+            pointer-events: none;
+        }
+        
+        .slide-hidden-left {
+            opacity: 0;
+            transform: translateX(-120px) scale(0.92) rotate(-1deg);
+            pointer-events: none;
+        }
+
+        .slide-active {
+            opacity: 1;
+            transform: translateX(0) scale(1) rotate(0deg);
+            pointer-events: auto;
+            z-index: 20;
+        }
+
+        /* Ambient animated color background nodes */
+        @keyframes floatGlow {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.15); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+
+        .glow-node-1 {
+            animation: floatGlow 14s ease-in-out infinite;
+        }
+        
+        .glow-node-2 {
+            animation: floatGlow 18s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+
+        .glow-node-3 {
+            animation: floatGlow 16s ease-in-out infinite;
+            animation-delay: -8s;
+        }
+
+        /* Modern colorful cards glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Animated border outlines using gradient flows */
+        .border-glow-blue { border-color: rgba(59, 130, 246, 0.5); box-shadow: 0 0 25px rgba(59, 130, 246, 0.15); }
+        .border-glow-red { border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 0 25px rgba(239, 68, 68, 0.15); }
+        .border-glow-gold { border-color: rgba(245, 158, 11, 0.5); box-shadow: 0 0 25px rgba(245, 158, 11, 0.15); }
+        .border-glow-teal { border-color: rgba(13, 148, 136, 0.5); box-shadow: 0 0 25px rgba(13, 148, 136, 0.15); }
+    </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col justify-between p-4 md:p-6 relative select-none">
+
+    <!-- Vivid Colorful Floating Backdrops -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="glow-node-1 absolute -top-20 -left-20 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-blue-600/30 to-indigo-500/20 filter blur-[90px]"></div>
+        <div class="glow-node-2 absolute top-1/2 left-1/3 w-[500px] h-[500px] rounded-full bg-gradient-to-br from-red-600/20 to-pink-500/20 filter blur-[110px]"></div>
+        <div class="glow-node-3 absolute -bottom-20 -right-20 w-[480px] h-[480px] rounded-full bg-gradient-to-tl from-amber-500/25 to-orange-400/15 filter blur-[100px]"></div>
+    </div>
+
+    <!-- Presentation Header Control Panel -->
+    <header class="w-full max-w-[1280px] mx-auto px-8 pt-4 flex justify-between items-center z-50">
+        <div class="flex items-center gap-3">
+            <span class="bg-gradient-to-r from-amulRed to-orange-500 text-white text-[11px] font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-lg">
+                COMM-1 Evaluation
+            </span>
+            <span class="text-xs font-semibold text-sky-400 tracking-wide uppercase hidden md:inline-block">
+                Quarter 1 Strategic Briefing
+            </span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs text-slate-400 font-medium">July 21, 2026</span>
+            <div class="bg-slate-900/90 border border-slate-700/80 px-4.5 py-2 rounded-full text-xs font-black text-slate-200 flex items-center gap-1.5 shadow-md">
+                <span id="slide-index-display" class="text-amulGold text-sm">01</span> 
+                <span class="text-slate-500">/</span> 
+                <span class="text-slate-400">08</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- WIDESCREEN PRESENTATION CANVAS (1280px x 720px equivalent layout) -->
+    <main class="w-full max-w-[1280px] h-[640px] md:h-[680px] mx-auto my-auto relative overflow-hidden flex flex-col justify-between z-40">
+        
+        <!-- Interactive Slides Matrix -->
+        <div class="flex-grow relative overflow-hidden w-full px-8 py-4">
+
+            <!-- ==================== SLIDE 1: INTRODUCTION ==================== -->
+            <div id="slide-1" class="slide-container slide-active absolute inset-0 flex flex-col justify-between py-6">
+                <div class="my-auto space-y-5 max-w-4xl">
+                    <span class="text-xs uppercase font-extrabold text-amulGold tracking-widest block">Brand Case Analysis</span>
+                    <h1 class="text-5xl md:text-7xl font-black font-cabinet tracking-tight leading-none bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                        Amul Cooperative Strategy
+                    </h1>
+                    <p class="text-xl md:text-3xl text-sky-300 font-semibold tracking-wide">
+                        Deciphering the Model, Market Domination, and Q1 Strategic Outlook
+                    </p>
+                    <div class="h-1.5 w-32 bg-gradient-to-r from-amulRed via-amulGold to-teal-400 rounded-full shadow-lg"></div>
+
+                    <!-- Amul Fast Facts Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6">
+                        <div class="glass-card border border-slate-800/80 p-4 rounded-xl">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold block mb-1">Brand Position</span>
+                            <span class="text-xs font-extrabold text-slate-200">India's Leading Dairy Brand</span>
+                        </div>
+                        <div class="glass-card border border-slate-800/80 p-4 rounded-xl">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold block mb-1">Established</span>
+                            <span class="text-xs font-extrabold text-slate-200">1946 (Anand, Gujarat)</span>
+                        </div>
+                        <div class="glass-card border border-slate-800/80 p-4 rounded-xl">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold block mb-1">Product Strength</span>
+                            <span class="text-xs font-extrabold text-slate-200">Butter, Cheese & Milk Leader</span>
+                        </div>
+                        <div class="glass-card border border-slate-800/80 p-4 rounded-xl bg-gradient-to-br from-amulBlue/40 to-indigo-900/40">
+                            <span class="text-[10px] uppercase text-amulGold font-bold block mb-1">Iconic Motto</span>
+                            <span class="text-xs font-extrabold text-amber-300">"The Taste of India"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Team Meta Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-800/60 pt-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-amulGold font-extrabold block">Submitted By (Group 2)</span>
+                        <p class="text-xs text-slate-300 leading-relaxed mt-1">
+                            Ritesh Vishwakarma (Roll: 77) • Ansh Jain (Roll: 19) • Sakshi More (Roll: 38) <br>
+                            Purushottam Sawant (Roll: 99) • <span class="text-sky-300 font-bold">Udayrag Singh (Roll: 72)</span>
+                        </p>
+                    </div>
+                    <div class="md:text-right flex flex-col justify-end">
+                        <span class="text-[10px] uppercase tracking-wider text-amulRed font-extrabold block">Academics</span>
+                        <p class="text-xs text-slate-400 mt-1">COMM-1 Presentation Evaluation • Academic Year 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 2: CRITICISM ==================== -->
+            <div id="slide-2" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-amulRed tracking-wider block mb-1">Slide 02</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Core Corporate & Public Criticisms</h2>
+                    </div>
+                    <i class="fa-solid fa-scale-unbalanced-flip text-3xl text-amulRed"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
+                    <!-- Point 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-red flex flex-col justify-between h-[250px] transition-all hover:scale-105">
+                        <div class="w-12 h-12 rounded-xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-red-400 text-xl">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <div class="space-y-2 mt-4">
+                            <h3 class="font-bold text-lg text-red-200">Procurement Price Friction</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Farmers periodically raise structural concerns regarding raw milk procurement payouts and decentralized pricing scales.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Point 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-red flex flex-col justify-between h-[250px] transition-all hover:scale-105">
+                        <div class="w-12 h-12 rounded-xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-red-400 text-xl">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </div>
+                        <div class="space-y-2 mt-4">
+                            <h3 class="font-bold text-lg text-red-200">Aggressive Competitors</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Constant retail friction and premium market share warfare against heavyweights Nestlé and Mother Dairy.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Point 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-red flex flex-col justify-between h-[250px] transition-all hover:scale-105">
+                        <div class="w-12 h-12 rounded-xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-red-400 text-xl">
+                            <i class="fa-solid fa-recycle"></i>
+                        </div>
+                        <div class="space-y-2 mt-4">
+                            <h3 class="font-bold text-lg text-red-200">Plastic Waste Footprint</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Increasing environmental criticism and regulatory reviews regarding non-biodegradable plastic packaging footprint of milk pouches.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-400">
+                    *Constructive critique remains a critical pillar of cooperative market evolution.
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 3: CHALLENGES ==================== -->
+            <div id="slide-3" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-amulGold tracking-wider block mb-1">Slide 03</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Major Operational Challenges</h2>
+                    </div>
+                    <i class="fa-solid fa-triangle-exclamation text-3xl text-amulGold"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+                    <!-- Challenge 1 -->
+                    <div class="flex gap-4 items-center glass-card p-5 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-amber-950/60 border border-amber-500/30 rounded-xl text-amulGold">
+                            <i class="fa-solid fa-circle-dollar-to-slot text-xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-sm">Rising Cost of Milk Production</h3>
+                            <p class="text-xs text-slate-300">
+                                Squeezed margins caused by highly volatile fuels, logistics, and cattle feed pricing structures.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Challenge 2 -->
+                    <div class="flex gap-4 items-center glass-card p-5 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-amber-950/60 border border-amber-500/30 rounded-xl text-amulGold">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-sm">Consistent Quality Standards</h3>
+                            <p class="text-xs text-slate-300">
+                                Maintaining cold chain and strict quality audits across decentralized, smallholder collection nodes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Challenge 3 -->
+                    <div class="flex gap-4 items-center glass-card p-5 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-amber-950/60 border border-amber-500/30 rounded-xl text-amulGold">
+                            <i class="fa-solid fa-chess-knight text-xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-sm">Dynamic Brand Competitions</h3>
+                            <p class="text-xs text-slate-300">
+                                Combating localized regional cooperative subsidies and aggressive premium international entries.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Challenge 4 -->
+                    <div class="flex gap-4 items-center glass-card p-5 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-amber-950/60 border border-amber-500/30 rounded-xl text-amulGold">
+                            <i class="fa-solid fa-arrows-spin text-xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-sm">Demand-Supply Equilibrium</h3>
+                            <p class="text-xs text-slate-300">
+                                Managing procurement fluctuations (flush and lean dairy seasons) with stable nationwide consumption.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-400">
+                    *Operational hurdles dictate modern automation and predictive route structures.
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 4: PRODUCTS & ACHIEVEMENTS ==================== -->
+            <div id="slide-4" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-teal-400 tracking-wider block mb-1">Slide 04</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Popular Products & Achievements</h2>
+                    </div>
+                    <i class="fa-solid fa-award text-3xl text-teal-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+                    <!-- Products -->
+                    <div class="glass-card p-6 rounded-2xl border border-teal-500/20 space-y-4">
+                        <h3 class="font-bold text-lg text-teal-300 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-amulGold"></span>
+                            Popular Products Portfolio
+                        </h3>
+                        <p class="text-xs text-slate-300">
+                            Pioneering nutritional dairy supply lines across dynamic product categories:
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
+                                <i class="fa-solid fa-cheese text-amber-400"></i>
+                                <span class="text-xs text-slate-200">Butter & Cheese</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
+                                <i class="fa-solid fa-prescription-bottle text-sky-400"></i>
+                                <span class="text-xs text-slate-200">Fresh Milk</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
+                                <i class="fa-solid fa-ice-cream text-pink-400"></i>
+                                <span class="text-xs text-slate-200">Ice Cream</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
+                                <i class="fa-solid fa-candy-cane text-red-400"></i>
+                                <span class="text-xs text-slate-200">Chocolates</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-teal space-y-4">
+                        <h3 class="font-bold text-lg text-teal-300 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            Unrivaled Core Milestones
+                        </h3>
+                        <ul class="text-xs space-y-3">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-trophy text-amulGold mt-0.5"></i>
+                                <span><strong>Largest Dairy Cooperative:</strong> Anchors the largest food marketing network in India.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-globe text-amulGold mt-0.5"></i>
+                                <span><strong>Country-wide Network:</strong> Rapid cold storage routing and nationwide availability map.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-heart text-amulGold mt-0.5"></i>
+                                <span><strong>Strong Brand Value:</strong> Unparalleled multi-generational brand trust and cultural equity.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-400">
+                    *Mapping GCMMF annual distribution statistics.
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 5: SWOT ANALYSIS ==================== -->
+            <div id="slide-5" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-blue-400 tracking-wider block mb-1">Slide 05</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Strategic Evaluation: SWOT Analysis</h2>
+                    </div>
+                    <i class="fa-solid fa-chart-gantt text-3xl text-blue-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 my-auto">
+                    <!-- S -->
+                    <div class="glass-card p-5 rounded-2xl border-2 border-emerald-500/30 bg-emerald-950/10 hover:-translate-y-1.5 transition-transform">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1">Strengths</span>
+                        <h3 class="font-bold text-emerald-300 text-sm mb-2">Trusted & Massive</h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Vast and loyal multi-tiered direct farmer cooperative supply model with household brand equity.
+                        </p>
+                    </div>
+
+                    <!-- W -->
+                    <div class="glass-card p-5 rounded-2xl border-2 border-red-500/30 bg-red-950/10 hover:-translate-y-1.5 transition-transform">
+                        <span class="text-xs font-bold text-red-400 uppercase tracking-widest block mb-1">Weaknesses</span>
+                        <h3 class="font-bold text-red-300 text-sm mb-2">High Perishability</h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Vulnerable cold chain operations and complete dependence on unpredictable seasonal milk volume trends.
+                        </p>
+                    </div>
+
+                    <!-- O -->
+                    <div class="glass-card p-5 rounded-2xl border-2 border-sky-500/30 bg-sky-950/10 hover:-translate-y-1.5 transition-transform">
+                        <span class="text-xs font-bold text-sky-400 uppercase tracking-widest block mb-1">Opportunities</span>
+                        <h3 class="font-bold text-sky-300 text-sm mb-2">Global Exports</h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Scaling geographic footprint internationally and producing premium health, organic, and custom spreads.
+                        </p>
+                    </div>
+
+                    <!-- T -->
+                    <div class="glass-card p-5 rounded-2xl border-2 border-amber-500/30 bg-amber-950/10 hover:-translate-y-1.5 transition-transform">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1">Threats</span>
+                        <h3 class="font-bold text-amber-300 text-sm mb-2">Input Inflation</h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Fluctuating fodder pricing scales and aggressive digital direct-to-home organic dairy startups.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-400">
+                    *Strategic analysis mapped according to current Indian milk market dynamics.
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 6: KEY TAKEAWAYS ==================== -->
+            <div id="slide-6" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-amulGold tracking-wider block mb-1">Slide 06</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Core Academic & Strategic Takeaways</h2>
+                    </div>
+                    <i class="fa-solid fa-graduation-cap text-3xl text-amulGold"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto">
+                    <!-- Takeaway 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-gold space-y-3">
+                        <span class="text-xs font-extrabold text-amulGold uppercase tracking-widest block">Learning 01</span>
+                        <h3 class="font-bold text-slate-200">Potency of Cooperative Models</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Witnessing how micro-producer aggregates can outpace multinational models by channeling profits directly back into grassroots rural infrastructure.
+                        </p>
+                    </div>
+
+                    <!-- Takeaway 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-gold space-y-3">
+                        <span class="text-xs font-extrabold text-amulGold uppercase tracking-widest block">Learning 02</span>
+                        <h3 class="font-bold text-slate-200">Balanced Ecosystem Integrity</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Understanding how brand equity requires confronting real environmental packing critiques, supplier price tensions, and intense competitor pipelines.
+                        </p>
+                    </div>
+
+                    <!-- Takeaway 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-gold space-y-3">
+                        <span class="text-xs font-extrabold text-amulGold uppercase tracking-widest block">Learning 03</span>
+                        <h3 class="font-bold text-slate-200">Trust as a Brand Moat</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Proving that sustainable scale is built upon continuous quality audits, technological integration, and absolute loyalty to local farming roots.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800/80 pt-4 flex justify-between items-center text-xs text-slate-400">
+                    <span class="text-sky-300 font-bold italic">COMM-1 Panel Evaluation</span>
+                    <span>Group 2 Presentation</span>
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 7: CONCLUSION (2ND LAST SLIDE) ==================== -->
+            <div id="slide-7" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-between py-6">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-teal-400 tracking-wider block mb-1">Slide 07 (Penultimate)</span>
+                        <h2 class="text-3xl font-cabinet font-black text-white">Conclusion & Strategic Summary</h2>
+                    </div>
+                    <i class="fa-solid fa-flag-checkered text-3xl text-teal-400"></i>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto items-center">
+                    <!-- Side Insight Pillar -->
+                    <div class="border-l-4 border-teal-500 pl-6 space-y-4">
+                        <h3 class="text-2xl font-black font-cabinet text-slate-200 leading-tight">
+                            Pioneering Sustainable Dairy Growth Through Shared Progress
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Amul represents a masterclass on balancing high industrial yield with human socioeconomic impact. By centering its model around rural dairy-producing households, it protects supply pipelines while cementing an unshakeable place as "The Taste of India".
+                        </p>
+                    </div>
+
+                    <!-- Modern list card -->
+                    <div class="glass-card p-6 rounded-2xl border-2 border-glow-teal space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-teal-400 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Deep Brand Equity</h4>
+                                <p class="text-[11px] text-slate-400">Sustaining top household recognition for over eight decades through innovation.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-teal-400 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Empowered Agrarian Network</h4>
+                                <p class="text-[11px] text-slate-400">Sustaining and securing millions of dairy farming livelihoods nationwide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-400">
+                    *Analysis completed for COMM-1 Strategic Portfolio submission.
+                </div>
+            </div>
+
+            <!-- ==================== SLIDE 8: THANK YOU (LAST SLIDE) ==================== -->
+            <div id="slide-8" class="slide-container slide-hidden-right absolute inset-0 flex flex-col justify-center items-center text-center">
+                <div class="space-y-6 max-w-2xl">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-amulRed to-orange-500 text-white text-4xl rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce shadow-lg">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-black font-cabinet tracking-tight bg-gradient-to-r from-amulGold via-white to-orange-400 bg-clip-text text-transparent">
+                        Thank You!
+                    </h1>
+                    <p class="text-lg md:text-2xl text-slate-300 font-semibold">
+                        Open Floor for Questions, Feedback, and Discussion.
+                    </p>
+                    <div class="h-1.5 w-32 bg-gradient-to-r from-amulRed to-amulGold rounded-full mx-auto"></div>
+                    <p class="text-[11px] text-slate-500 uppercase tracking-widest font-black">
+                        COMM-1 Q1 Presentation Evaluation • Group 2
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Persistent Widescreen Presentation Controls -->
+        <footer class="px-8 py-4 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 z-50">
+            <!-- Navigation Control Buttons -->
+            <div class="flex items-center gap-3">
+                <button onclick="changeSlide('prev')" class="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 flex items-center justify-center text-slate-300 transition-all active:scale-90" title="Previous Slide">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <button onclick="changeSlide('next')" class="w-11 h-11 rounded-full bg-gradient-to-r from-amulRed to-orange-500 hover:from-red-600 hover:to-orange-600 text-white flex items-center justify-center transition-all active:scale-90 shadow-md" title="Next Slide">
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic Progress Dot Indicator Map -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-amulGold transition-all duration-300" id="dot-1" title="Slide 1"></button>
+                <button onclick="goToSlide(2)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-2" title="Slide 2"></button>
+                <button onclick="goToSlide(3)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-3" title="Slide 3"></button>
+                <button onclick="goToSlide(4)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-4" title="Slide 4"></button>
+                <button onclick="goToSlide(5)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-5" title="Slide 5"></button>
+                <button onclick="goToSlide(6)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-6" title="Slide 6"></button>
+                <button onclick="goToSlide(7)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-7" title="Slide 7"></button>
+                <button onclick="goToSlide(8)" class="w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300" id="dot-8" title="Slide 8"></button>
+            </div>
+
+            <!-- User Quick Keyboard Shortcuts Hint -->
+            <div class="text-xs text-slate-500 font-medium tracking-wide hidden md:block">
+                Press <kbd class="px-2 py-1 bg-slate-900 rounded border border-slate-800 font-mono text-slate-400">Left</kbd> or <kbd class="px-2 py-1 bg-slate-900 rounded border border-slate-800 font-mono text-slate-400">Right</kbd> arrow key to navigate slides
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function changeSlide(direction) {
+            let nextSlide = currentSlide;
+            if (direction === 'next') {
+                if (currentSlide < totalSlides) nextSlide = currentSlide + 1;
+                else nextSlide = 1; // wrap loop around
+            } else if (direction === 'prev') {
+                if (currentSlide > 1) nextSlide = currentSlide - 1;
+                else nextSlide = totalSlides; // wrap loop back
+            }
+            goToSlide(nextSlide);
+        }
+
+        function goToSlide(slideNum) {
+            if (slideNum < 1 || slideNum > totalSlides || slideNum === currentSlide) return;
+
+            const currentActiveSlide = document.getElementById(`slide-${currentSlide}`);
+            const nextTargetSlide = document.getElementById(`slide-${slideNum}`);
+
+            // Apply direction transition styling classes
+            if (slideNum > currentSlide) {
+                currentActiveSlide.classList.replace('slide-active', 'slide-hidden-left');
+                nextTargetSlide.classList.replace('slide-hidden-right', 'slide-active');
+            } else {
+                currentActiveSlide.classList.replace('slide-active', 'slide-hidden-right');
+                nextTargetSlide.classList.replace('slide-hidden-left', 'slide-active');
+            }
+
+            // Sync visual dot navigation states
+            document.getElementById(`dot-${currentSlide}`).classList.replace('bg-amulGold', 'bg-slate-700');
+            document.getElementById(`dot-${slideNum}`).classList.replace('bg-slate-700', 'bg-amulGold');
+
+            // Resize individual progress indicator
+            document.getElementById(`dot-${currentSlide}`).classList.replace('w-3', 'w-2.5');
+            document.getElementById(`dot-${currentSlide}`).classList.replace('h-3', 'h-2.5');
+            
+            document.getElementById(`dot-${slideNum}`).classList.replace('w-2.5', 'w-3');
+            document.getElementById(`dot-${slideNum}`).classList.replace('h-2.5', 'h-3');
+
+            currentSlide = slideNum;
+            document.getElementById('slide-index-display').innerText = String(currentSlide).padStart(2, '0');
+        }
+
+        // Custom keyboard listeners to ensure smooth presenter execution
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === 'Space') {
+                changeSlide('next');
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide('prev');
+            }
+        });
+    </script>
+</body>
+</html>
